@@ -1,0 +1,814 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{2B124FFC-72DC-4E95-AF79-F5AED5002DB4}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Survey</RootNamespace>
+    <AssemblyName>Survey</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44323</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="ClosedXML, Version=0.95.4.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\ClosedXML.0.95.4\lib\net46\ClosedXML.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.12.3.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>packages\DocumentFormat.OpenXml.2.12.3\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml.Framework, Version=3.3.0.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>packages\DocumentFormat.OpenXml.Framework.3.3.0\lib\net46\DocumentFormat.OpenXml.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus, Version=8.0.7.0, Culture=neutral, PublicKeyToken=ea159fdaa78159a1, processorArchitecture=MSIL">
+      <HintPath>packages\EPPlus.8.0.7\lib\net462\EPPlus.dll</HintPath>
+    </Reference>
+    <Reference Include="EPPlus.Interfaces, Version=8.0.0.0, Culture=neutral, PublicKeyToken=a694d7f3b0907a61, processorArchitecture=MSIL">
+      <HintPath>packages\EPPlus.Interfaces.8.0.0\lib\net462\EPPlus.Interfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelNumberFormat, Version=1.1.0.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
+      <HintPath>packages\ExcelNumberFormat.1.1.0\lib\net20\ExcelNumberFormat.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Api.CommonProtos, Version=2.15.0.0, Culture=neutral, PublicKeyToken=3ec5ea7f18953e47, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Api.CommonProtos.2.15.0\lib\net461\Google.Api.CommonProtos.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Api.Gax, Version=4.8.0.0, Culture=neutral, PublicKeyToken=3ec5ea7f18953e47, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Api.Gax.4.8.0\lib\net462\Google.Api.Gax.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Api.Gax.Grpc, Version=4.8.0.0, Culture=neutral, PublicKeyToken=3ec5ea7f18953e47, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Api.Gax.Grpc.4.8.0\lib\net462\Google.Api.Gax.Grpc.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis, Version=1.67.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Apis.1.67.0\lib\net462\Google.Apis.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Auth, Version=1.67.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Apis.Auth.1.67.0\lib\net462\Google.Apis.Auth.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Apis.Core, Version=1.67.0.0, Culture=neutral, PublicKeyToken=4b01fa6e34db77ab, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Apis.Core.1.67.0\lib\net462\Google.Apis.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Cloud.Vision.V1, Version=3.7.0.0, Culture=neutral, PublicKeyToken=185c282632e132a0, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Cloud.Vision.V1.3.7.0\lib\net462\Google.Cloud.Vision.V1.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.LongRunning, Version=3.2.0.0, Culture=neutral, PublicKeyToken=185c282632e132a0, processorArchitecture=MSIL">
+      <HintPath>packages\Google.LongRunning.3.2.0\lib\net462\Google.LongRunning.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.Protobuf, Version=3.25.0.0, Culture=neutral, PublicKeyToken=a7d26565bac4d604, processorArchitecture=MSIL">
+      <HintPath>packages\Google.Protobuf.3.25.0\lib\net45\Google.Protobuf.dll</HintPath>
+    </Reference>
+    <Reference Include="Grpc.Auth, Version=2.0.0.0, Culture=neutral, PublicKeyToken=d754f35622e28bad, processorArchitecture=MSIL">
+      <HintPath>packages\Grpc.Auth.2.60.0\lib\net462\Grpc.Auth.dll</HintPath>
+    </Reference>
+    <Reference Include="Grpc.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=d754f35622e28bad, processorArchitecture=MSIL">
+      <HintPath>packages\Grpc.Core.2.46.6\lib\net45\Grpc.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Grpc.Core.Api, Version=2.0.0.0, Culture=neutral, PublicKeyToken=d754f35622e28bad, processorArchitecture=MSIL">
+      <HintPath>packages\Grpc.Core.Api.2.60.0\lib\net462\Grpc.Core.Api.dll</HintPath>
+    </Reference>
+    <Reference Include="Grpc.Net.Client, Version=2.0.0.0, Culture=neutral, PublicKeyToken=d754f35622e28bad, processorArchitecture=MSIL">
+      <HintPath>packages\Grpc.Net.Client.2.60.0\lib\net462\Grpc.Net.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Grpc.Net.Common, Version=2.0.0.0, Culture=neutral, PublicKeyToken=d754f35622e28bad, processorArchitecture=MSIL">
+      <HintPath>packages\Grpc.Net.Common.2.60.0\lib\netstandard2.0\Grpc.Net.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Azure.CognitiveServices.Vision.ComputerVision, Version=7.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Azure.CognitiveServices.Vision.ComputerVision.7.0.1\lib\net461\Microsoft.Azure.CognitiveServices.Vision.ComputerVision.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.AsyncInterfaces.6.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Extensions.DependencyInjection.Abstractions.6.0.0\lib\net461\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Extensions.Logging.Abstractions, Version=6.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Extensions.Logging.Abstractions.6.0.0\lib\net461\Microsoft.Extensions.Logging.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IO.RecyclableMemoryStream, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.IO.RecyclableMemoryStream.3.0.1\lib\netstandard2.0\Microsoft.IO.RecyclableMemoryStream.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Rest.ClientRuntime, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Rest.ClientRuntime.2.3.20\lib\net461\Microsoft.Rest.ClientRuntime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Rest.ClientRuntime.Azure, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Rest.ClientRuntime.Azure.3.3.18\lib\net452\Microsoft.Rest.ClientRuntime.Azure.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationCore" />
+    <Reference Include="RBush, Version=4.0.0.0, Culture=neutral, PublicKeyToken=c77e27b81f4d0187, processorArchitecture=MSIL">
+      <HintPath>packages\RBush.Signed.4.0.0\lib\net47\RBush.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.CodeDom, Version=7.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.CodeDom.7.0.0\lib\net462\System.CodeDom.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.ComponentModel.Annotations.5.0.0\lib\net461\System.ComponentModel.Annotations.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=6.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Diagnostics.DiagnosticSource.6.0.1\lib\net461\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Net.Http.WebRequest" />
+    <Reference Include="System.Net.Http.WinHttpHandler, Version=7.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Net.Http.WinHttpHandler.7.0.0\lib\net462\System.Net.Http.WinHttpHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.Cryptography.Xml, Version=8.0.0.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Security.Cryptography.Xml.8.0.2\lib\net462\System.Security.Cryptography.Xml.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="AspNet.ScriptManager.bootstrap">
+      <HintPath>packages\AspNet.ScriptManager.bootstrap.3.4.1\lib\net45\AspNet.ScriptManager.bootstrap.dll</HintPath>
+    </Reference>
+    <Reference Include="AspNet.ScriptManager.jQuery">
+      <HintPath>packages\AspNet.ScriptManager.jQuery.3.4.1\lib\net45\AspNet.ScriptManager.jQuery.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.MSAjax">
+      <HintPath>packages\Microsoft.AspNet.ScriptManager.MSAjax.5.0.0\lib\net45\Microsoft.ScriptManager.MSAjax.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ScriptManager.WebForms">
+      <HintPath>packages\Microsoft.AspNet.ScriptManager.WebForms.5.0.0\lib\net45\Microsoft.ScriptManager.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="Tesseract, Version=5.2.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>packages\Tesseract.5.2.0\lib\net48\Tesseract.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Web.Optimization.WebForms">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.WebForms.1.1.3\lib\net45\Microsoft.AspNet.Web.Optimization.WebForms.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.FriendlyUrls">
+      <HintPath>packages\Microsoft.AspNet.FriendlyUrls.Core.1.0.2\lib\net45\Microsoft.AspNet.FriendlyUrls.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AdminLogin.aspx" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\main.css" />
+    <Content Include="Content\Material\css\mdb.dark.min.css" />
+    <Content Include="Content\Material\css\mdb.dark.rtl.min.css" />
+    <Content Include="Content\Material\css\mdb.min.css" />
+    <Content Include="Content\Material\css\mdb.rtl.min.css" />
+    <Content Include="Content\Material\img\mdb-favicon.ico" />
+    <Content Include="Content\Material\js\mdb.min.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\alert.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\base-component.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\button.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\carousel.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\collapse.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\dom\data.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\dom\event-handler.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\dom\manipulator.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\dom\selector-engine.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\dropdown.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\modal.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\offcanvas.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\popover.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\scrollspy.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\tab.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\toast.js" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\tooltip.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\alert.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\base-component.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\button.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\carousel.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\collapse.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\dom\data.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\dom\event-handler.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\dom\manipulator.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\dom\selector-engine.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\dropdown.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\modal.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\offcanvas.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\popover.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\scrollspy.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\tab.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\toast.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\tooltip.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\util\backdrop.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\util\index.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\util\sanitizer.js" />
+    <Content Include="Content\Material\src\js\bootstrap\mdb-prefix\util\scrollbar.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\alert.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\base-component.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\button.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\carousel.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\collapse.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\dom\data.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\dom\event-handler.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\dom\manipulator.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\dom\selector-engine.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\dropdown.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\modal.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\offcanvas.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\popover.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\scrollspy.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\tab.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\toast.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\tooltip.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\util\backdrop.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\util\index.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\util\sanitizer.js" />
+    <Content Include="Content\Material\src\js\bootstrap\src\util\scrollbar.js" />
+    <Content Include="Content\Material\src\js\free\alert.js" />
+    <Content Include="Content\Material\src\js\free\button.js" />
+    <Content Include="Content\Material\src\js\free\carousel.js" />
+    <Content Include="Content\Material\src\js\free\dropdown.js" />
+    <Content Include="Content\Material\src\js\free\input.js" />
+    <Content Include="Content\Material\src\js\free\modal.js" />
+    <Content Include="Content\Material\src\js\free\popover.js" />
+    <Content Include="Content\Material\src\js\free\range.js" />
+    <Content Include="Content\Material\src\js\free\ripple.js" />
+    <Content Include="Content\Material\src\js\free\scrollspy.js" />
+    <Content Include="Content\Material\src\js\free\tab.js" />
+    <Content Include="Content\Material\src\js\free\toast.js" />
+    <Content Include="Content\Material\src\js\free\tooltip.js" />
+    <Content Include="Content\Material\src\js\mdb.free.js" />
+    <Content Include="Content\Material\src\js\mdb\dom\data.js" />
+    <Content Include="Content\Material\src\js\mdb\dom\event-handler.js" />
+    <Content Include="Content\Material\src\js\mdb\dom\manipulator.js" />
+    <Content Include="Content\Material\src\js\mdb\dom\selector-engine.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\handlers\click-rail.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\handlers\drag-thumb.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\handlers\keyboard.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\handlers\mouse-wheel.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\handlers\touch.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\index.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\lib\class-names.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\lib\css.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\lib\dom.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\lib\event-manager.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\lib\util.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\process-scroll-diff.js" />
+    <Content Include="Content\Material\src\js\mdb\perfect-scrollbar\update-geometry.js" />
+    <Content Include="Content\Material\src\js\mdb\util\focusTrap.js" />
+    <Content Include="Content\Material\src\js\mdb\util\index.js" />
+    <Content Include="Content\Material\src\js\mdb\util\keycodes.js" />
+    <Content Include="Content\Material\src\js\mdb\util\sanitizer.js" />
+    <Content Include="Content\Material\src\js\mdb\util\scrollbar.js" />
+    <Content Include="Content\Material\src\js\mdb\util\stack.js" />
+    <Content Include="Content\Material\src\js\mdb\util\touch\index.js" />
+    <Content Include="Content\Material\src\js\mdb\util\touch\swipe.js" />
+    <Content Include="Content\Material\src\js\mdb\util\touch\touchUtil.js" />
+    <Content Include="Content\Site.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <Content Include="Content\Material\css\mdb.dark.min.css.map" />
+    <Content Include="Content\Material\css\mdb.dark.rtl.min.css.map" />
+    <Content Include="Content\Material\css\mdb.min.css.map" />
+    <Content Include="Content\Material\css\mdb.rtl.min.css.map" />
+    <Content Include="Content\Material\js\mdb.min.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\alert.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\base-component.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\button.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\carousel.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\collapse.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\dom\data.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\dom\event-handler.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\dom\manipulator.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\dom\selector-engine.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\dropdown.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\modal.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\offcanvas.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\popover.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\scrollspy.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\tab.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\toast.js.map" />
+    <Content Include="Content\Material\src\js\bootstrap\dist\tooltip.js.map" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\bootstrap-grid.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\bootstrap-reboot.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\bootstrap-utilities.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\bootstrap.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\forms\_floating-labels.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\forms\_form-check.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\forms\_form-control.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\forms\_form-range.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\forms\_form-select.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\forms\_form-text.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\forms\_input-group.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\forms\_labels.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\forms\_validation.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\helpers\_clearfix.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\helpers\_colored-links.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\helpers\_position.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\helpers\_ratio.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\helpers\_stretched-link.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\helpers\_text-truncation.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\helpers\_visually-hidden.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_alert.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_border-radius.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_box-shadow.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_breakpoints.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_buttons.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_caret.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_clearfix.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_color-scheme.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_container.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_deprecate.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_forms.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_gradients.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_grid.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_image.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_list-group.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_lists.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_pagination.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_reset-text.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_resize.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_table-variants.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_text-truncate.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_transition.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_utilities.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\mixins\_visually-hidden.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\utilities\_api.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\vendor\_rfs.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_accordion.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_alert.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_badge.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_breadcrumb.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_button-group.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_buttons.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_card.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_carousel.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_close.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_containers.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_dropdown.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_forms.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_functions.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_grid.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_helpers.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_images.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_list-group.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_mixins.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_modal.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_nav.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_navbar.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_offcanvas.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_pagination.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_popover.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_progress.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_reboot.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_root.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_spinners.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_tables.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_toasts.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_tooltip.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_transitions.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_type.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_utilities.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap-rtl-fix\_variables.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\bootstrap-grid.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\bootstrap-reboot.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\bootstrap-utilities.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\bootstrap.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\forms\_floating-labels.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\forms\_form-check.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\forms\_form-control.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\forms\_form-range.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\forms\_form-select.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\forms\_form-text.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\forms\_input-group.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\forms\_labels.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\forms\_validation.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\helpers\_clearfix.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\helpers\_colored-links.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\helpers\_position.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\helpers\_ratio.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\helpers\_stretched-link.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\helpers\_text-truncation.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\helpers\_visually-hidden.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_alert.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_border-radius.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_box-shadow.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_breakpoints.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_buttons.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_caret.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_clearfix.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_color-scheme.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_container.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_deprecate.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_forms.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_gradients.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_grid.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_image.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_list-group.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_lists.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_pagination.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_reset-text.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_resize.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_table-variants.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_text-truncate.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_transition.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_utilities.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\mixins\_visually-hidden.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\utilities\_api.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\vendor\_rfs.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_accordion.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_alert.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_badge.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_breadcrumb.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_button-group.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_buttons.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_card.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_carousel.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_close.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_containers.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_dropdown.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_forms.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_functions.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_grid.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_helpers.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_images.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_list-group.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_mixins.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_modal.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_nav.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_navbar.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_offcanvas.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_pagination.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_popover.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_progress.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_reboot.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_root.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_spinners.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_tables.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_toasts.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_tooltip.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_transitions.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_type.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_utilities.scss" />
+    <Content Include="Content\Material\src\scss\bootstrap\_variables.scss" />
+    <Content Include="Content\Material\src\scss\custom\_styles.scss" />
+    <Content Include="Content\Material\src\scss\custom\_variables.scss" />
+    <Content Include="Content\Material\src\scss\free\forms\_form-check.scss" />
+    <Content Include="Content\Material\src\scss\free\forms\_form-control.scss" />
+    <Content Include="Content\Material\src\scss\free\forms\_form-file.scss" />
+    <Content Include="Content\Material\src\scss\free\forms\_form-range.scss" />
+    <Content Include="Content\Material\src\scss\free\forms\_form-select.scss" />
+    <Content Include="Content\Material\src\scss\free\forms\_input-group.scss" />
+    <Content Include="Content\Material\src\scss\free\forms\_validation.scss" />
+    <Content Include="Content\Material\src\scss\free\mixins\_buttons.scss" />
+    <Content Include="Content\Material\src\scss\free\mixins\_ripple.scss" />
+    <Content Include="Content\Material\src\scss\free\mixins\_table-variants.scss" />
+    <Content Include="Content\Material\src\scss\free\_accordion.scss" />
+    <Content Include="Content\Material\src\scss\free\_alert.scss" />
+    <Content Include="Content\Material\src\scss\free\_badge.scss" />
+    <Content Include="Content\Material\src\scss\free\_breadcrumb.scss" />
+    <Content Include="Content\Material\src\scss\free\_button-group.scss" />
+    <Content Include="Content\Material\src\scss\free\_buttons.scss" />
+    <Content Include="Content\Material\src\scss\free\_card.scss" />
+    <Content Include="Content\Material\src\scss\free\_carousel.scss" />
+    <Content Include="Content\Material\src\scss\free\_close.scss" />
+    <Content Include="Content\Material\src\scss\free\_colors.scss" />
+    <Content Include="Content\Material\src\scss\free\_deprecated.scss" />
+    <Content Include="Content\Material\src\scss\free\_dropdown.scss" />
+    <Content Include="Content\Material\src\scss\free\_flag.scss" />
+    <Content Include="Content\Material\src\scss\free\_functions.scss" />
+    <Content Include="Content\Material\src\scss\free\_images.scss" />
+    <Content Include="Content\Material\src\scss\free\_list-group.scss" />
+    <Content Include="Content\Material\src\scss\free\_mixins.scss" />
+    <Content Include="Content\Material\src\scss\free\_modal.scss" />
+    <Content Include="Content\Material\src\scss\free\_nav.scss" />
+    <Content Include="Content\Material\src\scss\free\_navbar.scss" />
+    <Content Include="Content\Material\src\scss\free\_pagination.scss" />
+    <Content Include="Content\Material\src\scss\free\_popover.scss" />
+    <Content Include="Content\Material\src\scss\free\_progress.scss" />
+    <Content Include="Content\Material\src\scss\free\_range.scss" />
+    <Content Include="Content\Material\src\scss\free\_reboot.scss" />
+    <Content Include="Content\Material\src\scss\free\_ripple.scss" />
+    <Content Include="Content\Material\src\scss\free\_root.scss" />
+    <Content Include="Content\Material\src\scss\free\_scrollspy.scss" />
+    <Content Include="Content\Material\src\scss\free\_shadows.scss" />
+    <Content Include="Content\Material\src\scss\free\_tables.scss" />
+    <Content Include="Content\Material\src\scss\free\_toasts.scss" />
+    <Content Include="Content\Material\src\scss\free\_tooltip.scss" />
+    <Content Include="Content\Material\src\scss\free\_type.scss" />
+    <Content Include="Content\Material\src\scss\free\_utilities.scss" />
+    <Content Include="Content\Material\src\scss\free\_variables.scss" />
+    <Content Include="Content\Material\src\scss\mdb.free.scss" />
+    <None Include=".editorconfig" />
+    <Content Include="Handler\TesseractHandler.ashx">
+      <BrowseToURL>~/Handler/TesseractHandler.ashx</BrowseToURL>
+    </Content>
+    <None Include="Scripts\jquery-3.4.1.intellisense.js" />
+    <Content Include="Handler\OCRHandler.ashx">
+      <BrowseToURL>~/Handler/OCRHandler.ashx</BrowseToURL>
+    </Content>
+    <Content Include="ReceiptDlt.aspx" />
+    <Content Include="ReceiptDltView.aspx" />
+    <Content Include="ReceiptListing.aspx" />
+    <Content Include="History.aspx" />
+    <Content Include="imageview.aspx" />
+    <Content Include="Invalid.aspx" />
+    <Content Include="Login.aspx" />
+    <Content Include="otp.asmx" />
+    <Content Include="Receipt.aspx" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.js" />
+    <Content Include="Scripts\jquery-3.4.1.min.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.js" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\WebForms\DetailsView.js" />
+    <Content Include="Scripts\WebForms\Focus.js" />
+    <Content Include="Scripts\WebForms\GridView.js" />
+    <Content Include="Scripts\WebForms\Menu.js" />
+    <Content Include="Scripts\WebForms\MenuStandards.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjax.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxApplicationServices.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxComponentModel.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxCore.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxGlobalization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxHistory.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxNetwork.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxSerialization.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxTimer.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebForms.js" />
+    <Content Include="Scripts\WebForms\MSAjax\MicrosoftAjaxWebServices.js" />
+    <Content Include="Scripts\WebForms\SmartNav.js" />
+    <Content Include="Scripts\WebForms\TreeView.js" />
+    <Content Include="Scripts\WebForms\WebForms.js" />
+    <Content Include="Scripts\WebForms\WebParts.js" />
+    <Content Include="Scripts\WebForms\WebUIValidation.js" />
+    <Content Include="Site.Master" />
+    <Content Include="Submitted.aspx" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Bundle.config" />
+    <Content Include="Site.Mobile.Master" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AdminLogin.aspx.cs">
+      <DependentUpon>AdminLogin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminLogin.aspx.designer.cs">
+      <DependentUpon>AdminLogin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Handler\ReceiptHandler.cs" />
+    <Compile Include="Handler\TesseractHandler.ashx.cs" />
+    <Compile Include="Handler\OCRHandler.ashx.cs" />
+    <Compile Include="Common.cs" />
+    <Compile Include="Constant.cs" />
+    <Compile Include="DAL\Settings.cs" />
+    <Compile Include="DAL\SQLHelper.cs" />
+    <Compile Include="DAL\Survey.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="ReceiptDlt.aspx.cs">
+      <DependentUpon>ReceiptDlt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ReceiptDlt.aspx.designer.cs">
+      <DependentUpon>ReceiptDlt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ReceiptDltView.aspx.cs">
+      <DependentUpon>ReceiptDltView.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ReceiptDltView.aspx.designer.cs">
+      <DependentUpon>ReceiptDltView.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ReceiptListing.aspx.cs">
+      <DependentUpon>ReceiptListing.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ReceiptListing.aspx.designer.cs">
+      <DependentUpon>ReceiptListing.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="History.aspx.cs">
+      <DependentUpon>History.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="History.aspx.designer.cs">
+      <DependentUpon>History.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="imageview.aspx.cs">
+      <DependentUpon>imageview.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="imageview.aspx.designer.cs">
+      <DependentUpon>imageview.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Invalid.aspx.cs">
+      <DependentUpon>Invalid.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Invalid.aspx.designer.cs">
+      <DependentUpon>Invalid.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="otp.asmx.cs">
+      <DependentUpon>otp.asmx</DependentUpon>
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Receipt.aspx.cs">
+      <DependentUpon>Receipt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Receipt.aspx.designer.cs">
+      <DependentUpon>Receipt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Mobile.Master.designer.cs">
+      <DependentUpon>Site.Mobile.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Submitted.aspx.cs">
+      <DependentUpon>Submitted.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Submitted.aspx.designer.cs">
+      <DependentUpon>Submitted.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Backup\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.4.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.4.1.min.map" />
+    <Content Include="Handler\ReceiptHandler.ashx">
+      <BrowseToURL>~/Handler/ReceiptHandler.ashx</BrowseToURL>
+    </Content>
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>16777</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44323/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('packages\Tesseract.5.2.0\build\Tesseract.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Tesseract.5.2.0\build\Tesseract.targets'))" />
+    <Error Condition="!Exists('packages\Google.Api.CommonProtos.2.15.0\build\Google.Api.CommonProtos.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Google.Api.CommonProtos.2.15.0\build\Google.Api.CommonProtos.targets'))" />
+    <Error Condition="!Exists('packages\Grpc.Core.2.46.6\build\net45\Grpc.Core.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Grpc.Core.2.46.6\build\net45\Grpc.Core.targets'))" />
+    <Error Condition="!Exists('packages\Microsoft.Extensions.Logging.Abstractions.6.0.0\build\Microsoft.Extensions.Logging.Abstractions.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\Microsoft.Extensions.Logging.Abstractions.6.0.0\build\Microsoft.Extensions.Logging.Abstractions.targets'))" />
+  </Target>
+  <Import Project="packages\Tesseract.5.2.0\build\Tesseract.targets" Condition="Exists('packages\Tesseract.5.2.0\build\Tesseract.targets')" />
+  <Import Project="packages\Google.Api.CommonProtos.2.15.0\build\Google.Api.CommonProtos.targets" Condition="Exists('packages\Google.Api.CommonProtos.2.15.0\build\Google.Api.CommonProtos.targets')" />
+  <Import Project="packages\Grpc.Core.2.46.6\build\net45\Grpc.Core.targets" Condition="Exists('packages\Grpc.Core.2.46.6\build\net45\Grpc.Core.targets')" />
+  <Import Project="packages\Microsoft.Extensions.Logging.Abstractions.6.0.0\build\Microsoft.Extensions.Logging.Abstractions.targets" Condition="Exists('packages\Microsoft.Extensions.Logging.Abstractions.6.0.0\build\Microsoft.Extensions.Logging.Abstractions.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
