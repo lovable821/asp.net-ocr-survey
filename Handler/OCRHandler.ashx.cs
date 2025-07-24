@@ -301,7 +301,14 @@ namespace Project_Survey
             var dateMatch = Regex.Match(text, @"Date\s*[:\s-]*([0-9]{1,2}\s*[A-Za-z]{3,}\s*[0-9]{4})", RegexOptions.IgnoreCase);
             if (dateMatch.Success)
                 date = dateMatch.Groups[1].Value.Trim();
-            var timeMatch = Regex.Match(text, @"Time\s*[:\s-]*([0-9]{2}:[0-9]{2}:[0-9]{2})", RegexOptions.IgnoreCase);
+
+            // Updated time extraction: handles "Time : 20:51:19 Invoice No. ..." and "Time Invoice No. : 4EXDB5ZA : 21:01:53"
+            var timeMatch = Regex.Match(text, @"Time(?:\s*Invoice No\.\s*:\s*[A-Za-z0-9]+)?\s*:\s*([0-9]{2}:[0-9]{2}:[0-9]{2})", RegexOptions.IgnoreCase);
+            if (!timeMatch.Success)
+            {
+                // Fallback: match last time-like value after "Time"
+                timeMatch = Regex.Match(text, @"Time[^\d]*([0-9]{2}:[0-9]{2}:[0-9]{2})", RegexOptions.IgnoreCase);
+            }
             if (timeMatch.Success)
                 time = timeMatch.Groups[1].Value.Trim();
 
@@ -421,9 +428,36 @@ namespace Project_Survey
             var totalMatch = Regex.Match(text, @"Grand\s*Total[^\d]*([\d]+\.[\d]{2})", RegexOptions.IgnoreCase);
             if (totalMatch.Success && decimal.TryParse(totalMatch.Groups[1].Value, out var gt))
                 grandTotal = gt;
+            // Extract date and time in all shown formats
+            string date = null, time = null;
+            // e.g. "DATE : 15 JUL 2025 TIME : 20 : 56 : 16"
+            var dateTimeMatch = Regex.Match(text, @"DATE\s*[:\s]*([0-9]{1,2}\s*[A-Za-z]{3,}\s*[0-9]{4})\s*TIME\s*[:\s]*([0-9]{2}\s*:\s*[0-9]{2}\s*:\s*[0-9]{2})", RegexOptions.IgnoreCase);
+            if (dateTimeMatch.Success)
+            {
+                date = dateTimeMatch.Groups[1].Value.Trim();
+                time = dateTimeMatch.Groups[2].Value.Replace(" ", "");
+            }
+            else
+            {
+                // Try to match date and time separately
+                var dateMatch = Regex.Match(text, @"DATE\s*[:\s]*([0-9]{1,2}\s*[A-Za-z]{3,}\s*[0-9]{4})", RegexOptions.IgnoreCase);
+                if (dateMatch.Success)
+                    date = dateMatch.Groups[1].Value.Trim();
+                var timeMatch = Regex.Match(text, @"TIME\s*[:\s]*([0-9]{2}\s*:\s*[0-9]{2}\s*:\s*[0-9]{2})", RegexOptions.IgnoreCase);
+                if (timeMatch.Success)
+                    time = timeMatch.Groups[1].Value.Replace(" ", "");
+            }
             var items = ExtractDunhillItems(text);
             items = FilterDunhillItems(items);
-            return new { InvoiceNo = invoiceNo, Items = items.Count > 0 ? items : null, GrandTotal = grandTotal, type = "Petronas" };
+            return new
+            {
+                InvoiceNo = invoiceNo,
+                Items = items.Count > 0 ? items : null,
+                GrandTotal = grandTotal,
+                Date = date,
+                Time = time,
+                type = "Petronas"
+            };
         }
 
         private object ParseShellReceiptText(string text)
@@ -435,12 +469,21 @@ namespace Project_Survey
                 grandTotal = decimal.Parse(grandTotalMatch.Groups[1].Value);
 
             string date = null, time = null;
-            var dateMatch = Regex.Match(text, @"Date\s*[:\s-]*([0-9]{1,2}\s*[A-Za-z]{3,}\s*[0-9]{4})", RegexOptions.IgnoreCase);
-            if (dateMatch.Success)
-                date = dateMatch.Groups[1].Value.Trim();
-            var timeMatch = Regex.Match(text, @"Time\s*[:\s-]*([0-9]{2}:[0-9]{2}:[0-9]{2})", RegexOptions.IgnoreCase);
-            if (timeMatch.Success)
-                time = timeMatch.Groups[1].Value.Trim();
+            var dateTimeMatch = Regex.Match(text, @"Date\s*Time\s*:\s*([0-9]{1,2}\s*[A-Za-z]{3,}\s*[0-9]{4})\s*:\s*([0-9]{2}:[0-9]{2}:[0-9]{2})", RegexOptions.IgnoreCase);
+            if (dateTimeMatch.Success)
+            {
+                date = dateTimeMatch.Groups[1].Value.Trim();
+                time = dateTimeMatch.Groups[2].Value.Trim();
+            }
+            else
+            {
+                var dateMatch = Regex.Match(text, @"Date\s*[:\s-]*([0-9]{1,2}\s*[A-Za-z]{3,}\s*[0-9]{4})", RegexOptions.IgnoreCase);
+                if (dateMatch.Success)
+                    date = dateMatch.Groups[1].Value.Trim();
+                var timeMatch = Regex.Match(text, @"Time\s*[:\s-]*([0-9]{2}:[0-9]{2}:[0-9]{2})", RegexOptions.IgnoreCase);
+                if (timeMatch.Success)
+                    time = timeMatch.Groups[1].Value.Trim();
+            }
 
             var items = new List<object>();
             // Existing patterns
@@ -528,11 +571,12 @@ namespace Project_Survey
                 time = dateTimeMatch.Groups[2].Value;
             }
 
-            // Extract items: e.g., "2 x Dunhill Red Classic ... RM 17.70 ... RM 35.40"
+            // Improved: tolerant to line breaks and spacing
             var items = new List<object>();
-            var multiItemPattern = @"(\d+)\s*x\s*Dunhill\s+([A-Za-z ]+)[^\d]+RM\s*([\d]+\.[\d]{2})[^\d]+RM\s*([\d]+\.[\d]{2})";
-            var multiItemMatches = Regex.Matches(text, multiItemPattern, RegexOptions.IgnoreCase);
-            foreach (Match m in multiItemMatches)
+            // Handles "2 x\nDunhill Red Classic\n...\nRM\n17.70\n...\nRM\n35.40"
+            var multiLinePattern = @"(\d+)\s*x\s*[\r\n]+Dunhill\s+([A-Za-z ]+)[\s\S]*?RM\s*([\d]+\.[\d]{2})[\s\S]*?RM\s*([\d]+\.[\d]{2})";
+            var multiLineMatches = Regex.Matches(text, multiLinePattern, RegexOptions.IgnoreCase);
+            foreach (Match m in multiLineMatches)
             {
                 int qty = int.Parse(m.Groups[1].Value);
                 string itemName = "Dunhill " + m.Groups[2].Value.Trim();

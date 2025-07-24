@@ -83,6 +83,16 @@
                     <asp:Label runat="server" ID="lblUserLoginId" CssClass="form-label" Text="User ID: " />
                 </div>
 
+                <!-- Date -->
+                <div class="col-md-12 mt-3">
+                    <div class="card shadow-sm">
+                        <div class="card-body">
+                            <label for="date" class="form-label">Date</label>
+                            <asp:TextBox runat="server" ID="date" MaxLength="20" CssClass="form-control" />
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Image Upload -->
                 <div class="col-md-12 mt-3">
                     <div class="card shadow-sm">
@@ -187,6 +197,7 @@
                                 window.lastOcrData = data;
                                 // Store OCR data as JSON in hidden field for server-side use
                                 document.getElementById('<%= hfOcrData.ClientID %>').value = JSON.stringify(data);
+                                document.getElementById('<%= date.ClientID %>').value = data.Date;
                                 document.getElementById('<%= txtReceipt_No.ClientID %>').value = data.InvoiceNo;
                                 const dunhillItem = data.Items && data.Items.length > 0 ? (data.Items.find(item => item.Item.toLowerCase().includes("dunhill")) || data.Items[0]) : null;
                                 if (dunhillItem && typeof dunhillItem.Quantity !== "undefined" && dunhillItem.Quantity !== null) {
