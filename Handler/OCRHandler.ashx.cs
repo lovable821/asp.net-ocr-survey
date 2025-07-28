@@ -554,7 +554,9 @@ namespace Project_Survey
                 GrandTotal = grandTotal,
                 Date = date,
                 Time = time,
-                type = "Shell"
+                type = "Shell",
+                IsInvoiceNo_Existed = true,
+                Prev_Submission_Date = "2025-01-01"
             };
         }
 
@@ -618,7 +620,9 @@ namespace Project_Survey
                 GrandTotal = grandTotal,
                 Date = date,
                 Time = time,
-                type = "Catlex2"
+                type = "Catlex2",
+                IsInvoiceNo_Existed = false,
+                Prev_Submission_Date = "2025-01-01"
             };
         }
 

@@ -195,6 +195,10 @@
                             if (res.success) {
                                 const data = res.data;
                                 window.lastOcrData = data;
+                                if (data.IsInvoiceNo_Existed) {
+                                    alert(`Invoice no already sbumitted on ${data.Prev_Submission_Date}`);
+                                    return;
+                                }
                                 // Store OCR data as JSON in hidden field for server-side use
                                 document.getElementById('<%= hfOcrData.ClientID %>').value = JSON.stringify(data);
                                 document.getElementById('<%= date.ClientID %>').value = data.Date;
